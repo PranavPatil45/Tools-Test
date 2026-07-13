@@ -39,7 +39,7 @@ VERSION_FILE = os.path.join(BASE_DIR, "version.json")
 UPDATES_DIR = os.path.join(BASE_DIR, "updates")
 
 # TODO: point this at your real GitHub repo, e.g. "yourname/media-tools"
-GITHUB_REPO = "yourusername/media-tools"
+GITHUB_REPO = "PranavPatil45/Tools-Test"
 GITHUB_RELEASES_LATEST_URL = f"https://api.github.com/repos/{GITHUB_REPO}/releases/latest"
 
 # Paths that are NEVER overwritten/removed during an install, no matter what
