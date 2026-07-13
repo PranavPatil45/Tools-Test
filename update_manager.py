@@ -69,6 +69,7 @@ _progress_state = {
     "error": None,
     "version": None,
     "asset_path": None,
+    "is_source_zip": False,
 }
 _cancel_event = threading.Event()
 
@@ -175,6 +176,7 @@ def get_latest_release() -> dict:
     if not asset and assets:
         asset = assets[0]
 
+    is_source_zip = False
     if asset:
         download_url = asset.get("browser_download_url")
         asset_name = asset.get("name")
@@ -182,11 +184,16 @@ def get_latest_release() -> dict:
     else:
         # No manual asset — fall back to GitHub's auto-generated source zip.
         # Always present for a tagged release; contains the full repo as of
-        # that tag, wrapped in one top-level folder (install_update() already
-        # unwraps that automatically).
+        # that tag, wrapped in ONE top-level folder named like
+        # "owner-repo-<sha>" — install_update() only unwraps that wrapper
+        # when is_source_zip is True. A manually attached zip must never be
+        # unwrapped this way, even if it happens to contain a single
+        # top-level folder (e.g. zipping just templates/), or files land at
+        # the wrong path and silently fail to update anything.
         download_url = data.get("zipball_url")
         asset_name = f"{version}-source.zip" if download_url else None
         size = None  # GitHub doesn't report a size for zipball_url upfront
+        is_source_zip = bool(download_url)
 
     return {
         "version": version,
@@ -196,6 +203,7 @@ def get_latest_release() -> dict:
         "asset_name": asset_name,
         "size": size,
         "html_url": data.get("html_url") or "",
+        "is_source_zip": is_source_zip,
     }
 
 
@@ -209,10 +217,18 @@ def _fmt_speed(bytes_per_sec: float) -> str:
     return f"{bytes_per_sec:.0f} B/s"
 
 
-def download_update(download_url: str, version: str):
+def download_update(download_url: str, version: str, is_source_zip: bool = False):
     """Downloads a release asset into updates/, updating _progress_state as
     it goes. Meant to be run in a background thread — poll get_progress()
     from the frontend via GET /api/update-progress.
+
+    is_source_zip: True when download_url came from GitHub's auto-generated
+    zipball_url (Workflow A) rather than a manually attached asset
+    (Workflow B). install_update() uses this to decide whether the zip's
+    single top-level folder is GitHub's own wrapper (unwrap it) or a real
+    project folder like templates/ or static/ that must be preserved
+    (never unwrap it) — get this wrong and manually-zipped updates silently
+    land at the wrong path instead of overwriting the intended files.
     """
     _cancel_event.clear()
     dest_name = f"update-{version}.zip"
@@ -222,6 +238,7 @@ def download_update(download_url: str, version: str):
     _set_progress(
         status="downloading", downloaded_bytes=0, total_bytes=0, percent=0.0,
         speed="", error=None, version=version, asset_path=None,
+        is_source_zip=is_source_zip,
     )
 
     try:
@@ -300,12 +317,20 @@ def _safe_extract(zf: zipfile.ZipFile, target_dir: str):
     zf.extractall(target_dir)
 
 
-def install_update(zip_path: str):
+def install_update(zip_path: str, is_source_zip: bool = False):
     """Extracts the downloaded release zip and copies its contents over the
     running application directory, skipping anything in PRESERVE_PATHS so
     user downloads/settings/local data are never touched. Raises
     InstallError on failure; caller is responsible for restarting the app
     afterward (this function does not restart anything itself).
+
+    is_source_zip must be True ONLY when zip_path was downloaded via
+    GitHub's zipball_url (get_latest_release()'s auto fallback) — that's
+    the one case where the zip is guaranteed to wrap everything in a single
+    "owner-repo-<sha>" folder that needs unwrapping. A manually attached
+    zip (Workflow B) is copied exactly as structured, even if it happens to
+    contain just one top-level folder (e.g. only `templates/`) — unwrapping
+    that would silently misplace every file inside it.
     """
     if not zip_path or not os.path.exists(zip_path):
         raise InstallError("Update package not found. Please download it again.")
@@ -320,12 +345,14 @@ def install_update(zip_path: str):
             _set_progress(status="error", error="The downloaded update file is corrupted.")
             raise InstallError("The downloaded update file is corrupted.")
 
-        # If the release zip contains a single top-level folder (common with
-        # GitHub source zips), treat that folder's contents as the root.
-        entries = [e for e in os.listdir(staging) if not e.startswith("__MACOSX")]
         source_root = staging
-        if len(entries) == 1 and os.path.isdir(os.path.join(staging, entries[0])):
-            source_root = os.path.join(staging, entries[0])
+        if is_source_zip:
+            # GitHub's zipball always wraps everything in exactly one
+            # top-level folder — safe to unwrap unconditionally here since
+            # we only reach this branch for confirmed zipball downloads.
+            entries = [e for e in os.listdir(staging) if not e.startswith("__MACOSX")]
+            if len(entries) == 1 and os.path.isdir(os.path.join(staging, entries[0])):
+                source_root = os.path.join(staging, entries[0])
 
         try:
             for root, dirs, files in os.walk(source_root):

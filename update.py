@@ -934,7 +934,9 @@ def api_update_application():
             "message": "No downloadable release asset was found on GitHub.",
         }), 502
 
-    update_manager.download_update(release["download_url"], release["version"])
+    update_manager.download_update(
+        release["download_url"], release["version"], release.get("is_source_zip", False)
+    )
     progress = update_manager.get_progress()
     if progress["status"] != "downloaded":
         _record_update_history("Media Tools", old_version, old_version, "Failed")
@@ -944,7 +946,7 @@ def api_update_application():
         }), 502
 
     try:
-        update_manager.install_update(progress["asset_path"])
+        update_manager.install_update(progress["asset_path"], progress.get("is_source_zip", False))
     except update_manager.InstallError as e:
         _record_update_history("Media Tools", old_version, old_version, "Failed")
         return jsonify({"success": False, "message": str(e)}), 500
@@ -1032,7 +1034,7 @@ def api_download_update():
 
     threading.Thread(
         target=update_manager.download_update,
-        args=(release["download_url"], release["version"]),
+        args=(release["download_url"], release["version"], release.get("is_source_zip", False)),
         daemon=True,
     ).start()
     return jsonify({"status": "started", "version": release["version"]})
@@ -1060,7 +1062,7 @@ def api_install_update():
         return jsonify({"error": "No downloaded update is ready to install."}), 400
 
     try:
-        update_manager.install_update(progress["asset_path"])
+        update_manager.install_update(progress["asset_path"], progress.get("is_source_zip", False))
     except update_manager.InstallError as e:
         return jsonify({"error": str(e)}), 500
 
