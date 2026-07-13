@@ -1,0 +1,531 @@
+/* ============================================================
+   Settings — About
+   Scoped entirely under #about-root / .about-* classes so nothing
+   here can collide with or override rules in settings.css. Reuses
+   the same CSS custom properties (--bg, --surface, --border, --text,
+   --muted, --accent-color, --accent-rgb, --radius) defined in
+   settings.css / theme.js, so it automatically follows the current
+   theme and accent color.
+   ============================================================ */
+
+.about-root {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 18px;
+  animation: about-fade-in 0.35s ease both;
+}
+
+@keyframes about-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-root {
+    animation: none;
+  }
+}
+
+.about-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.about-card:hover {
+  border-color: color-mix(in srgb, var(--accent-color) 35%, var(--border));
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+}
+
+.about-card-title {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.about-card-title svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  flex-shrink: 0;
+}
+
+/* ── Overview card ───────────────────────────────────────── */
+.about-overview-card {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.about-logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: var(--accent-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.about-logo svg {
+  width: 34px;
+  height: 34px;
+}
+
+.about-overview-body {
+  flex: 1;
+  min-width: 220px;
+}
+
+.about-overview-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.about-app-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.about-version-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: rgba(var(--accent-rgb), 0.14);
+  color: var(--accent-color);
+}
+
+.about-channel-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--surface2, var(--bg));
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.about-build-line {
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.about-description {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text);
+  opacity: 0.9;
+  max-width: 640px;
+}
+
+/* ── Feature chips ───────────────────────────────────────── */
+.about-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px;
+}
+
+.about-feature-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface2, var(--bg));
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  color: var(--text);
+  transition:
+    border-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.about-feature-chip:hover {
+  border-color: color-mix(in srgb, var(--accent-color) 40%, var(--border));
+  transform: translateY(-1px);
+}
+
+.about-feature-chip .about-check {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(var(--accent-rgb), 0.16);
+  color: var(--accent-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.about-feature-chip .about-check svg {
+  width: 10px;
+  height: 10px;
+  stroke: currentColor;
+  stroke-width: 3;
+  fill: none;
+}
+
+/* ── Tech stack grid ─────────────────────────────────────── */
+.about-tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.about-tech-card {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: var(--surface2, var(--bg));
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  transition:
+    border-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.about-tech-card:hover {
+  border-color: color-mix(in srgb, var(--accent-color) 40%, var(--border));
+  transform: translateY(-1px);
+}
+
+.about-tech-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(var(--accent-rgb), 0.14);
+  color: var(--accent-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.about-tech-name {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.about-tech-desc {
+  font-size: 0.74rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* ── System info rows ────────────────────────────────────── */
+.about-info-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.about-info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.82rem;
+}
+
+.about-info-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.about-info-label {
+  color: var(--muted);
+}
+
+.about-info-value {
+  color: var(--text);
+  font-weight: 600;
+  font-family: var(--mono, monospace);
+  text-align: right;
+}
+
+/* ── Developer card ──────────────────────────────────────── */
+.about-dev-card {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.about-dev-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.about-dev-body {
+  flex: 1;
+  min-width: 220px;
+}
+
+.about-dev-name {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.about-dev-role {
+  font-size: 0.76rem;
+  color: var(--accent-color);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.about-dev-desc {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.6;
+  max-width: 560px;
+  margin-bottom: 14px;
+}
+
+.about-dev-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.about-dev-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface2, var(--bg));
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease,
+    transform 0.15s ease;
+}
+
+.about-dev-btn:hover {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+  transform: translateY(-1px);
+}
+
+.about-dev-btn svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+}
+
+/* ── Credits ──────────────────────────────────────────────── */
+.about-credits-intro {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 16px;
+  max-width: 680px;
+}
+
+.about-credits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px;
+}
+
+.about-credit-chip {
+  text-align: center;
+  background: var(--surface2, var(--bg));
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+  transition:
+    border-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.about-credit-chip:hover {
+  border-color: color-mix(in srgb, var(--accent-color) 40%, var(--border));
+  transform: translateY(-1px);
+}
+
+/* ── Footer ───────────────────────────────────────────────── */
+.about-footer {
+  text-align: center;
+  padding: 10px 0 4px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.8;
+}
+
+.about-footer strong {
+  color: var(--text);
+}
+
+/* ── Loading skeleton ─────────────────────────────────────── */
+.about-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.about-skel-logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  flex-shrink: 0;
+}
+
+.about-skel-lines {
+  flex: 1;
+}
+
+.about-skeleton .about-overview-card {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.about-skel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.about-root .skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--border) 25%,
+    color-mix(in srgb, var(--border) 60%, var(--surface)) 37%,
+    var(--border) 63%
+  );
+  background-size: 400% 100%;
+  animation: about-skeleton-shine 1.4s ease infinite;
+  border-radius: 6px;
+}
+
+@keyframes about-skeleton-shine {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-root .skeleton {
+    animation: none;
+  }
+}
+
+/* ── Error card ───────────────────────────────────────────── */
+.about-error-card {
+  text-align: center;
+  padding: 40px 20px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--muted);
+}
+
+.about-error-icon {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: rgba(220, 80, 80, 0.14);
+  color: #e06666;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-error-icon svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+}
+
+.about-error-text {
+  font-size: 0.86rem;
+  margin-bottom: 16px;
+}
+
+.about-retry-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 9px 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: #fff;
+  background: var(--accent-color);
+  transition: opacity 0.15s ease;
+}
+
+.about-retry-btn:hover {
+  opacity: 0.9;
+}
+
+@media (max-width: 640px) {
+  .about-overview-card,
+  .about-dev-card {
+    flex-direction: column;
+  }
+  .about-info-row {
+    flex-wrap: wrap;
+  }
+}

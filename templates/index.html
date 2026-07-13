@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/tog.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/notifications.css') }}"
+    />
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/settings-notifications.css') }}"
+    />
+    <!-- NEW: styles for the GitHub update system (modals, progress bar, nav badge) -->
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/app-update.css') }}"
+    />
+    <!-- Applies the saved theme/accent (from Settings > Appearance) to CSS
+         variables before the page paints, so there's no flash back to the
+         default theme on load. Must come before any content is rendered. -->
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+  </head>
+  <body>
+    <div class="side-menu">
+      <div class="side-menu-head">
+        <svg
+          style="width: 40px"
+          version="1.1"
+          id="Layer_1"
+          xmlns="http://www.w3.org/2000/svg"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          viewBox="0 0 512 512"
+          xml:space="preserve"
+        >
+          <rect
+            x="187.317"
+            y="387.122"
+            style="fill: #78b9eb"
+            width="137.366"
+            height="74.927"
+          />
+          <rect y="31.22" style="fill: #0052b4" width="512" height="374.634" />
+          <rect
+            x="256"
+            y="31.22"
+            style="fill: #003778"
+            width="256"
+            height="374.634"
+          />
+          <rect
+            x="143.61"
+            y="443.317"
+            style="fill: #aed5f3"
+            width="224.78"
+            height="37.463"
+          />
+          <rect
+            x="256"
+            y="443.317"
+            style="fill: #93c7ef"
+            width="112.39"
+            height="37.463"
+          />
+          <g>
+            <polygon
+              style="fill: #ffffff"
+              points="337.927,149.097 311.438,175.586 354.388,218.537 311.438,261.487 337.927,287.976 
+		407.368,218.537 	"
+            />
+            <polygon
+              style="fill: #ffffff"
+              points="157.612,218.537 200.562,175.586 174.073,149.097 104.632,218.537 174.073,287.976 
+		200.562,261.487 	"
+            />
+            <polygon
+              style="fill: #ffffff"
+              points="297.489,112.39 259.203,112.39 214.509,324.683 252.797,324.683 	"
+            />
+          </g>
+        </svg>
+        <h3>Media Tools</h3>
+      </div>
+      <nav>
+        <a href="#"
+          ><div class="nav-item">
+            <div>
+              <svg
+                width="20px"
+                height="20px"
+                viewBox="0 0 24 24"
+                id="meteor-icon-kit__regular-dashboard"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <g id="SVGRepo_bgCarrier" stroke-width="0" />
+
+                <g
+                  id="SVGRepo_tracerCarrier"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+
+                <g id="SVGRepo_iconCarrier">
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M3 2C2.44772 2 2 2.44772 2 3V6C2 6.55228 2.44772 7 3 7H6C6.55228 7 7 6.55228 7 6V3C7 2.44772 6.55228 2 6 2H3ZM3 0H6C7.65685 0 9 1.34315 9 3V6C9 7.65685 7.65685 9 6 9H3C1.34315 9 0 7.65685 0 6V3C0 1.34315 1.34315 0 3 0ZM14 16H21C22.6569 16 24 17.3431 24 19V21C24 22.6569 22.6569 24 21 24H14C12.3431 24 11 22.6569 11 21V19C11 17.3431 12.3431 16 14 16ZM14 18C13.4477 18 13 18.4477 13 19V21C13 21.5523 13.4477 22 14 22H21C21.5523 22 22 21.5523 22 21V19C22 18.4477 21.5523 18 21 18H14ZM3 11H6C7.65685 11 9 12.3431 9 14V21C9 22.6569 7.65685 24 6 24H3C1.34315 24 0 22.6569 0 21V14C0 12.3431 1.34315 11 3 11ZM3 13C2.44772 13 2 13.4477 2 14V21C2 21.5523 2.44772 22 3 22H6C6.55228 22 7 21.5523 7 21V14C7 13.4477 6.55228 13 6 13H3ZM21 0C22.6569 0 24 1.34315 24 3V11C24 12.6569 22.6569 14 21 14H14C12.3431 14 11 12.6569 11 11V3C11 1.34315 12.3431 0 14 0H21ZM13 3V11C13 11.5523 13.4477 12 14 12H21C21.5523 12 22 11.5523 22 11V3C22 2.44772 21.5523 2 21 2H14C13.4477 2 13 2.44772 13 3Z"
+                    fill="#ffffff"
+                  />
+                </g>
+              </svg>
+            </div>
+            Dashboard
+          </div></a
+        >
+        <a href="#"
+          ><div class="nav-item active">
+            <div>
+              <svg
+                width="20px"
+                height="20px"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                stroke="#ffffff"
+              >
+                <g id="SVGRepo_bgCarrier" stroke-width="0" />
+
+                <g
+                  id="SVGRepo_tracerCarrier"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+
+                <g id="SVGRepo_iconCarrier">
+                  <path
+                    d="M3 15C3 17.8284 3 19.2426 3.87868 20.1213C4.75736 21 6.17157 21 9 21H15C17.8284 21 19.2426 21 20.1213 20.1213C21 19.2426 21 17.8284 21 15"
+                    stroke="#ffffff"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M12 3V16M12 16L16 11.625M12 16L8 11.625"
+                    stroke="#ffffff"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </g>
+              </svg>
+            </div>
+            YT Downloader
+          </div></a
+        >
+        <a href="#"
+          ><div class="nav-item">
+            <div>
+              <svg
+                width="20px"
+                height="20px"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <g id="SVGRepo_bgCarrier" stroke-width="0" />
+
+                <g
+                  id="SVGRepo_tracerCarrier"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+
+                <g id="SVGRepo_iconCarrier">
+                  <path
+                    d="M14.5 3.00293C17.2939 3.02331 18.8237 3.16641 19.8284 4.17112C21 5.34269 21 7.22831 21 10.9995V12.9995C21 16.7708 21 18.6564 19.8284 19.828C18.8237 20.8327 17.2939 20.9758 14.5 20.9962M9.49991 20.9962C6.70609 20.9758 5.17627 20.8327 4.17157 19.828C3 18.6564 3 16.7708 3 12.9995V10.9995C3 7.22831 3 5.34269 4.17157 4.17112C5.17627 3.16642 6.70609 3.02331 9.49991 3.00293"
+                    stroke="#ffffff"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M17 4V20"
+                    stroke="#ffffff"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M12 2V22"
+                    stroke="#ffffff"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-dasharray="3 3"
+                  />
+                  <path
+                    d="M7 4V20"
+                    stroke="#ffffff"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M3.5 8.5H7M20.5 8.5H17"
+                    stroke="#ffffff"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M3.5 15.5H7M20.5 15.5H17"
+                    stroke="#ffffff"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                  />
+                </g>
+              </svg>
+            </div>
+            Video Tools
+          </div></a
+        >
+        <a href="#"
+          ><div class="nav-item">
+            <div>
+              <svg
+                height="20px"
+                width="20px"
+                version="1.1"
+                id="_x32_"
+                xmlns="http://www.w3.org/2000/svg"
+                xmlns:xlink="http://www.w3.org/1999/xlink"
+                viewBox="0 0 512 512"
+                xml:space="preserve"
+                fill="#000000"
+              >
+                <g id="SVGRepo_bgCarrier" stroke-width="0" />
+
+                <g
+                  id="SVGRepo_tracerCarrier"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+
+                <g id="SVGRepo_iconCarrier">
+                  <style type="text/css">
+                    .st0 {
+                      fill: #ffffff;
+                    }
+                  </style>
+                  <g>
+                    <path
+                      class="st0"
+                      d="M378.413,0H208.297h-13.182L185.8,9.314L57.02,138.102l-9.314,9.314v13.176v265.514 c0,47.36,38.528,85.895,85.896,85.895h244.811c47.353,0,85.881-38.535,85.881-85.895V85.896C464.294,38.528,425.766,0,378.413,0z M432.497,426.105c0,29.877-24.214,54.091-54.084,54.091H133.602c-29.884,0-54.098-24.214-54.098-54.091V160.591h83.716 c24.885,0,45.077-20.178,45.077-45.07V31.804h170.116c29.87,0,54.084,24.214,54.084,54.092V426.105z"
+                    />
+                    <path
+                      class="st0"
+                      d="M171.947,252.785h-28.529c-5.432,0-8.686,3.533-8.686,8.825v73.754c0,6.388,4.204,10.599,10.041,10.599 c5.711,0,9.914-4.21,9.914-10.599v-22.406c0-0.545,0.279-0.817,0.824-0.817h16.436c20.095,0,32.188-12.226,32.188-29.612 C204.136,264.871,192.182,252.785,171.947,252.785z M170.719,294.888h-15.208c-0.545,0-0.824-0.272-0.824-0.81v-23.23 c0-0.545,0.279-0.816,0.824-0.816h15.208c8.42,0,13.447,5.027,13.447,12.498C184.167,290,179.139,294.888,170.719,294.888z"
+                    />
+                    <path
+                      class="st0"
+                      d="M250.191,252.785h-21.868c-5.432,0-8.686,3.533-8.686,8.825v74.843c0,5.3,3.253,8.693,8.686,8.693h21.868 c19.69,0,31.923-6.249,36.81-21.324c1.76-5.3,2.723-11.681,2.723-24.857c0-13.175-0.964-19.557-2.723-24.856 C282.113,259.034,269.881,252.785,250.191,252.785z M267.856,316.896c-2.318,7.331-8.965,10.459-18.21,10.459h-9.23 c-0.545,0-0.824-0.272-0.824-0.816v-55.146c0-0.545,0.279-0.817,0.824-0.817h9.23c9.245,0,15.892,3.128,18.21,10.46 c0.95,3.128,1.62,8.56,1.62,17.93C269.476,308.336,268.805,313.768,267.856,316.896z"
+                    />
+                    <path
+                      class="st0"
+                      d="M361.167,252.785h-44.812c-5.432,0-8.7,3.533-8.7,8.825v73.754c0,6.388,4.218,10.599,10.055,10.599 c5.697,0,9.914-4.21,9.914-10.599v-26.351c0-0.538,0.265-0.81,0.81-0.81h26.086c5.837,0,9.23-3.532,9.23-8.56 c0-5.028-3.393-8.553-9.23-8.553h-26.086c-0.545,0-0.81-0.272-0.81-0.817v-19.425c0-0.545,0.265-0.816,0.81-0.816h32.733 c5.572,0,9.245-3.666,9.245-8.553C370.411,256.45,366.738,252.785,361.167,252.785z"
+                    />
+                  </g>
+                </g>
+              </svg>
+            </div>
+            Pdf Tools
+          </div></a
+        >
+        <a href="{{ url_for('settings')  }}"
+          ><div class="nav-item">
+            <div>
+              <svg
+                width="20px"
+                height="20px"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="3"
+                  stroke="#ffffff"
+                  stroke-width="1.5"
+                />
+                <path
+                  d="M13.7654 2.15224C13.3978 2 12.9319 2 12 2C11.0681 2 10.6022 2 10.2346 2.15224C9.74457 2.35523 9.35522 2.74458 9.15223 3.23463C9.05957 3.45834 9.0233 3.7185 9.00911 4.09799C8.98826 4.65568 8.70226 5.17189 8.21894 5.45093C7.73561 5.72996 7.14559 5.71954 6.65219 5.45876C6.31645 5.2813 6.07301 5.18262 5.83294 5.15102C5.30704 5.08178 4.77518 5.22429 4.35436 5.5472C4.03874 5.78938 3.80577 6.1929 3.33983 6.99993C2.87389 7.80697 2.64092 8.21048 2.58899 8.60491C2.51976 9.1308 2.66227 9.66266 2.98518 10.0835C3.13256 10.2756 3.3397 10.437 3.66119 10.639C4.1338 10.936 4.43789 11.4419 4.43786 12C4.43783 12.5581 4.13375 13.0639 3.66118 13.3608C3.33965 13.5629 3.13248 13.7244 2.98508 13.9165C2.66217 14.3373 2.51966 14.8691 2.5889 15.395C2.64082 15.7894 2.87379 16.193 3.33973 17C3.80568 17.807 4.03865 18.2106 4.35426 18.4527C4.77508 18.7756 5.30694 18.9181 5.83284 18.8489C6.07289 18.8173 6.31632 18.7186 6.65204 18.5412C7.14547 18.2804 7.73556 18.27 8.21894 18.549C8.70227 18.8281 8.98826 19.3443 9.00911 19.9021C9.02331 20.2815 9.05957 20.5417 9.15223 20.7654C9.35522 21.2554 9.74457 21.6448 10.2346 21.8478C10.6022 22 11.0681 22 12 22C12.9319 22 13.3978 22 13.7654 21.8478C14.2554 21.6448 14.6448 21.2554 14.8477 20.7654C14.9404 20.5417 14.9767 20.2815 14.9909 19.902C15.0117 19.3443 15.2977 18.8281 15.781 18.549C16.2643 18.2699 16.8544 18.2804 17.3479 18.5412C17.6836 18.7186 17.927 18.8172 18.167 18.8488C18.6929 18.9181 19.2248 18.7756 19.6456 18.4527C19.9613 18.2105 20.1942 17.807 20.6601 16.9999C21.1261 16.1929 21.3591 15.7894 21.411 15.395C21.4802 14.8691 21.3377 14.3372 21.0148 13.9164C20.8674 13.7243 20.6602 13.5628 20.3387 13.3608C19.8662 13.0639 19.5621 12.558 19.5621 11.9999C19.5621 11.4418 19.8662 10.9361 20.3387 10.6392C20.6603 10.4371 20.8675 10.2757 21.0149 10.0835C21.3378 9.66273 21.4803 9.13087 21.4111 8.60497C21.3592 8.21055 21.1262 7.80703 20.6602 7C20.1943 6.19297 19.9613 5.78945 19.6457 5.54727C19.2249 5.22436 18.693 5.08185 18.1671 5.15109C17.9271 5.18269 17.6836 5.28136 17.3479 5.4588C16.8545 5.71959 16.2644 5.73002 15.7811 5.45096C15.2977 5.17191 15.0117 4.65566 14.9909 4.09794C14.9767 3.71848 14.9404 3.45833 14.8477 3.23463C14.6448 2.74458 14.2554 2.35523 13.7654 2.15224Z"
+                  stroke="#ffffff"
+                  stroke-width="1.5"
+                />
+              </svg>
+            </div>
+            Settings
+          </div></a
+        >
+      </nav>
+    </div>
+
+    <div class="main-box-flex">
+      <header>
+        <div class="head-bar">
+          <div class="head-app-logo">
+            <svg
+              width="40px"
+              viewBox="0 -7 48 48"
+              version="1.1"
+              xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink"
+            >
+              <title>Youtube-color</title>
+              <desc>Created with Sketch.</desc>
+              <defs></defs>
+              <g
+                id="Icons"
+                stroke="none"
+                stroke-width="1"
+                fill="none"
+                fill-rule="evenodd"
+              >
+                <g
+                  id="Color-"
+                  transform="translate(-200.000000, -368.000000)"
+                  fill="#CE1312"
+                >
+                  <path
+                    d="M219.044,391.269916 L219.0425,377.687742 L232.0115,384.502244 L219.044,391.269916 Z M247.52,375.334163 C247.52,375.334163 247.0505,372.003199 245.612,370.536366 C243.7865,368.610299 241.7405,368.601235 240.803,368.489448 C234.086,368 224.0105,368 224.0105,368 L223.9895,368 C223.9895,368 213.914,368 207.197,368.489448 C206.258,368.601235 204.2135,368.610299 202.3865,370.536366 C200.948,372.003199 200.48,375.334163 200.48,375.334163 C200.48,375.334163 200,379.246723 200,383.157773 L200,386.82561 C200,390.73817 200.48,394.64922 200.48,394.64922 C200.48,394.64922 200.948,397.980184 202.3865,399.447016 C204.2135,401.373084 206.612,401.312658 207.68,401.513574 C211.52,401.885191 224,402 224,402 C224,402 234.086,401.984894 240.803,401.495446 C241.7405,401.382148 243.7865,401.373084 245.612,399.447016 C247.0505,397.980184 247.52,394.64922 247.52,394.64922 C247.52,394.64922 248,390.73817 248,386.82561 L248,383.157773 C248,379.246723 247.52,375.334163 247.52,375.334163 L247.52,375.334163 Z"
+                    id="Youtube"
+                  ></path>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="main-headbar-title-box">
+            <h3>Youtube Downloader</h3>
+            <div class="main-headbar-subtitle">
+              Download Videos and Audios from Youtube in high quality
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="content-row">
+        <div class="main-box">
+          <div class="download-box">
+            <div class="tab-container">
+              <div class="tabs-wrapper">
+                <button
+                  class="tab-btn active"
+                  onclick="switchTab(this)"
+                  value="single"
+                >
+                  Single Video
+                </button>
+                <button
+                  class="tab-btn"
+                  onclick="switchTab(this)"
+                  value="playlist"
+                >
+                  Playlist
+                </button>
+              </div>
+            </div>
+            <div class="input-card">
+              <div class="card-header">
+                <div class="card-title">Paste YouTube URL</div>
+              </div>
+
+              <div class="input-wrapper">
+                <input
+                  type="text"
+                  class="url-input"
+                  id="youtubeUrl"
+                  value=""
+                  placeholder="Paste URL of your Youtube video"
+                />
+
+                <svg class="link-icon" viewBox="0 0 24 24">
+                  <path
+                    d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"
+                  ></path>
+                  <path
+                    d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"
+                  ></path>
+                </svg>
+
+                <button
+                  class="clear-btn"
+                  onclick="clearInput()"
+                  title="Clear input"
+                >
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="download-panel">
+              <div class="panel-header">
+                <div class="panel-title">Download Options</div>
+              </div>
+
+              <div class="form-controls">
+                <div class="options-grid">
+                  <div class="input-group">
+                    <span class="input-label">Download As</span>
+                    <div class="toggle-row">
+                      <button
+                        id="videoBtn"
+                        class="media-toggle-btn active"
+                        value="video"
+                        onclick="setDownloadType('video')"
+                      >
+                        <svg viewBox="0 0 24 24">
+                          <path d="M23 7l-7 5 7 5V7z" />
+                          <rect
+                            x="1"
+                            y="5"
+                            width="15"
+                            height="14"
+                            rx="2"
+                            ry="2"
+                          />
+                        </svg>
+                        Video
+                      </button>
+                      <button
+                        id="audioBtn"
+                        class="media-toggle-btn"
+                        value="audio"
+                        onclick="setDownloadType('audio')"
+                      >
+                        <svg viewBox="0 0 24 24">
+                          <path d="M9 18V5l12-2v13"></path>
+                          <circle cx="6" cy="18" r="3"></circle>
+                          <circle cx="18" cy="16" r="3"></circle>
+                        </svg>
+                        Audio
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="input-group">
+                    <label class="input-label" for="formatSelect">Format</label>
+                    <div class="select-wrapper">
+                      <select id="formatSelect" class="custom-select"></select>
+                    </div>
+                  </div>
+
+                  <div class="input-group">
+                    <label class="input-label" for="qualitySelect"
+                      >Quality</label
+                    >
+                    <div class="select-wrapper">
+                      <select id="qualitySelect" class="custom-select"></select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="btn-row">
+                  <button
+                    class="btn-download"
+                    id="btn-now"
+                    onclick="downloadNow()"
+                  >
+                    Download Now
+                  </button>
+                  <button
+                    class="btn-download btn-secondary"
+                    id="btn-queue"
+                    onclick="addToQueue()"
+                  >
+                    Add to Queue
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div id="preview-section">
+              <p class="section-label">Preview</p>
+              <div id="preview-content">
+                <div class="preview-placeholder">
+                  <div class="placeholder-icon">🔍</div>
+                  <p>
+                    Paste a YouTube link above to view video metadata and
+                    formats.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ok">
+          <!-- Current download card stays fixed at the top -->
+          <div id="download-section">
+            <div class="dl-card" id="download-card">
+              <div class="download-placeholder">
+                <div class="placeholder-icon">
+                  <svg
+                    width="30px"
+                    height="30px"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    stroke="#ffffff"
+                  >
+                    <path
+                      d="M3 15C3 17.8284 3 19.2426 3.87868 20.1213C4.75736 21 6.17157 21 9 21H15C17.8284 21 19.2426 21 20.1213 20.1213C21 19.2426 21 17.8284 21 15"
+                      stroke="#ffffff"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M12 3V16M12 16L16 11.625M12 16L8 11.625"
+                      stroke="#ffffff"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+                <p>
+                  No active download running. Trigger a download to watch
+                  progress.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- New Consolidated Activity Panel -->
+          <div class="activity-panel-card">
+            <div class="activity-tabs">
+              <button
+                class="activity-tab-btn active"
+                onclick="switchActivityTab('queue')"
+              >
+                Queue <span id="queue-badge-count">(0)</span>
+              </button>
+              <button
+                class="activity-tab-btn"
+                onclick="switchActivityTab('history')"
+              >
+                History
+              </button>
+              <button
+                class="activity-tab-btn"
+                id="log-tab-nav"
+                onclick="switchActivityTab('logs')"
+              >
+                Live Logs
+              </button>
+            </div>
+
+            <div class="activity-content-wrapper">
+              <!-- Queue Tab View -->
+              <div class="activity-tab-content active" id="activity-queue">
+                <div class="queue-list" id="queue-list">
+                  <div class="queue-empty">
+                    No downloads in queue.<br />Paste a YouTube URL to begin.
+                  </div>
+                </div>
+              </div>
+
+              <!-- History Tab View -->
+              <div class="activity-tab-content" id="activity-history">
+                <div class="history-list" id="history-list">
+                  <div class="history-empty">No downloads yet.</div>
+                </div>
+              </div>
+
+              <!-- Log Tab View -->
+              <div class="activity-tab-content" id="activity-logs">
+                <div id="log"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/tog.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/notifications.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/settings-notifications.js') }}"></script>
+    <!-- NEW: startup update check + nav badge + "What's New" modal -->
+    <script src="{{ url_for('static', filename='js/app-update.js') }}"></script>
+  </body>
+</html>

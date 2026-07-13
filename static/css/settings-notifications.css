@@ -1,0 +1,699 @@
+/* ============================================================
+   Settings — Notifications panel
+   Extends the same design language as settings.css (.settings-block,
+   theme-tile grid, accent controls, live-preview-card) with the
+   additional components this panel needs: toggle switches, tile
+   selectors, sliders, event-toggle lists and a sticky save bar.
+   Loads after settings.css / settings-about.css / settings-updates.css,
+   none of which are modified by this file.
+   ============================================================ */
+
+/* ── Status badge row (hero card) ───────────────────────────── */
+.notif-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.notif-hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.notif-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 99px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.notif-status-chip .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--muted);
+  flex-shrink: 0;
+}
+
+.notif-status-chip[data-on="true"] {
+  color: var(--success, #3ecf8e);
+  border-color: color-mix(in srgb, var(--success, #3ecf8e) 35%, var(--border));
+  background: color-mix(in srgb, var(--success, #3ecf8e) 10%, var(--surface2));
+}
+.notif-status-chip[data-on="true"] .dot {
+  background: var(--success, #3ecf8e);
+  box-shadow: 0 0 6px var(--success, #3ecf8e);
+}
+
+.notif-status-chip[data-on="false"] {
+  color: var(--muted);
+}
+
+/* ── Card row header (title + inline toggle) ─────────────────── */
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+}
+
+.settings-row + .settings-row {
+  border-top: 1px solid var(--border);
+}
+
+.settings-row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.settings-row-title {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.settings-row-desc {
+  font-size: 0.76rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* ── Toggle switch (native checkbox, fully keyboard accessible) ─ */
+.toggle-switch {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 42px;
+  height: 24px;
+}
+
+.toggle-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.toggle-switch-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 99px;
+  background: var(--border);
+  transition: background-color 0.18s ease;
+  pointer-events: none;
+}
+
+.toggle-switch-track::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.18s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.toggle-switch input:checked ~ .toggle-switch-track {
+  background: var(--accent-color);
+}
+
+.toggle-switch input:checked ~ .toggle-switch-track::after {
+  transform: translateX(18px);
+}
+
+.toggle-switch input:focus-visible ~ .toggle-switch-track {
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.3);
+}
+
+.toggle-switch input:disabled ~ .toggle-switch-track {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Compact toggle used inline within event-toggle rows */
+.toggle-switch.small {
+  width: 36px;
+  height: 20px;
+}
+.toggle-switch.small .toggle-switch-track::after {
+  width: 14px;
+  height: 14px;
+  top: 3px;
+  left: 3px;
+}
+.toggle-switch.small input:checked ~ .toggle-switch-track::after {
+  transform: translateX(16px);
+}
+
+/* ── Tile selector (position / sound theme) ──────────────────── */
+.tile-select-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 10px;
+}
+
+.tile-select-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 10px;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-align: center;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.tile-select-btn:hover {
+  transform: translateY(-2px);
+  color: var(--text);
+}
+
+.tile-select-btn.selected {
+  border-color: var(--accent-color);
+  color: var(--text);
+  background: rgba(var(--accent-rgb), 0.14);
+}
+
+.tile-select-icon {
+  width: 34px;
+  height: 24px;
+  border-radius: 5px;
+  border: 1.5px solid var(--border);
+  position: relative;
+  background: var(--bg);
+}
+
+.tile-select-icon::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--muted);
+}
+
+.tile-select-btn.selected .tile-select-icon::after {
+  background: var(--accent-color);
+}
+
+.tile-select-icon[data-pos="top-right"]::after {
+  top: 3px;
+  right: 3px;
+}
+.tile-select-icon[data-pos="top-left"]::after {
+  top: 3px;
+  left: 3px;
+}
+.tile-select-icon[data-pos="bottom-right"]::after {
+  bottom: 3px;
+  right: 3px;
+}
+.tile-select-icon[data-pos="bottom-left"]::after {
+  bottom: 3px;
+  left: 3px;
+}
+.tile-select-icon[data-pos="bottom-center"]::after {
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.tile-select-badge {
+  font-size: 0.6rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Sound-theme tiles reuse .tile-select-btn but with a note icon */
+.sound-tile-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  color: var(--muted);
+}
+.tile-select-btn.selected .sound-tile-icon {
+  color: var(--accent-color);
+  border-color: var(--accent-color);
+}
+.sound-tile-icon svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+}
+
+/* ── Slider (duration / volume) ──────────────────────────────── */
+.slider-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.slider-track-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.range-input {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--border);
+  outline: none;
+  cursor: pointer;
+}
+
+.range-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  border: 3px solid var(--surface);
+  box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.5);
+  cursor: pointer;
+  margin-top: -1px;
+}
+
+.range-input::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  border: 3px solid var(--surface);
+  box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.5);
+  cursor: pointer;
+}
+
+.range-value-pill {
+  flex: 0 0 auto;
+  min-width: 84px;
+  text-align: center;
+  font-family: var(--mono, monospace);
+  font-size: 0.74rem;
+  color: var(--text);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  padding: 5px 10px;
+}
+
+.slider-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.66rem;
+  color: var(--muted);
+  padding: 0 2px;
+}
+
+/* ── Dropdown (max visible) ──────────────────────────────────── */
+.notif-select {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.82rem;
+  border-radius: 8px;
+  padding: 9px 34px 9px 12px;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235a5a5a' stroke-width='2'><polyline points='6 9 12 15 18 9'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 14px;
+}
+.notif-select:focus {
+  border-color: var(--accent-color);
+}
+
+/* ── Desktop permission chip ──────────────────────────────────── */
+.perm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+.perm-chip[data-state="granted"] {
+  color: var(--success, #3ecf8e);
+  border-color: color-mix(in srgb, var(--success, #3ecf8e) 40%, var(--border));
+}
+.perm-chip[data-state="denied"] {
+  color: var(--red, #ff2d2d);
+  border-color: color-mix(in srgb, var(--red, #ff2d2d) 40%, var(--border));
+}
+.perm-chip[data-state="default"] {
+  color: var(--warn, #f5a623);
+  border-color: color-mix(in srgb, var(--warn, #f5a623) 40%, var(--border));
+}
+
+.notif-warning-banner {
+  display: none;
+  align-items: flex-start;
+  gap: 10px;
+  background: color-mix(in srgb, var(--warn, #f5a623) 12%, var(--surface2));
+  border: 1px solid color-mix(in srgb, var(--warn, #f5a623) 35%, var(--border));
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 0.78rem;
+  color: var(--text);
+  line-height: 1.5;
+  margin-top: 4px;
+}
+.notif-warning-banner.visible {
+  display: flex;
+}
+.notif-warning-banner svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--warn, #f5a623);
+  fill: none;
+  stroke-width: 2;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.ghost-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+.ghost-btn:hover {
+  border-color: var(--accent-color);
+  background: rgba(var(--accent-rgb), 0.1);
+}
+.ghost-btn svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+}
+
+/* ── Event toggle groups ─────────────────────────────────────── */
+.event-toggle-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 4px 20px;
+}
+
+.event-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.event-toggle-row:last-child {
+  border-bottom: none;
+}
+
+.event-toggle-label {
+  font-size: 0.79rem;
+  color: var(--text);
+}
+
+/* ── Do Not Disturb ───────────────────────────────────────────── */
+.dnd-schedule {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 16px;
+  opacity: 0.4;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.dnd-schedule.enabled {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.dnd-time-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.dnd-time-field label {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.dnd-time-field input[type="time"] {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.82rem;
+  outline: none;
+  font-family: var(--mono, monospace);
+}
+.dnd-time-field input[type="time"]:focus {
+  border-color: var(--accent-color);
+}
+
+.dnd-exempt-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 12px;
+}
+.dnd-exempt-note svg {
+  width: 14px;
+  height: 14px;
+  stroke: var(--accent-color);
+  fill: none;
+  stroke-width: 2;
+  flex-shrink: 0;
+}
+
+/* ── Live preview buttons ─────────────────────────────────────── */
+.preview-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.preview-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    transform 0.1s ease;
+}
+.preview-trigger-btn:hover {
+  transform: translateY(-1px);
+}
+.preview-trigger-btn .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.preview-trigger-btn[data-kind="success"] .dot {
+  background: var(--success, #3ecf8e);
+}
+.preview-trigger-btn[data-kind="error"] .dot {
+  background: var(--red, #ff2d2d);
+}
+.preview-trigger-btn[data-kind="warning"] .dot {
+  background: var(--warn, #f5a623);
+}
+.preview-trigger-btn[data-kind="info"] .dot {
+  background: #4ea1ff;
+}
+.preview-trigger-btn[data-kind="system"] .dot {
+  background: var(--accent-color);
+}
+
+.preview-trigger-btn[data-kind="success"]:hover {
+  border-color: var(--success, #3ecf8e);
+}
+.preview-trigger-btn[data-kind="error"]:hover {
+  border-color: var(--red, #ff2d2d);
+}
+.preview-trigger-btn[data-kind="warning"]:hover {
+  border-color: var(--warn, #f5a623);
+}
+.preview-trigger-btn[data-kind="info"]:hover {
+  border-color: #4ea1ff;
+}
+.preview-trigger-btn[data-kind="system"]:hover {
+  border-color: var(--accent-color);
+}
+
+/* ── Reset block ──────────────────────────────────────────────── */
+.notif-reset-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ── Sticky save footer (scoped to the notifications panel only) ── */
+.notif-save-bar {
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid var(--border);
+  padding: 14px 4px;
+  z-index: 5;
+}
+
+.notif-save-bar .save-status {
+  margin-right: auto;
+  font-size: 0.76rem;
+  color: var(--success, #3ecf8e);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.notif-save-bar .save-status.visible {
+  opacity: 1;
+}
+.notif-save-bar .save-status svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.4;
+}
+
+.btn-solid {
+  background: var(--accent-color);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+.btn-solid:hover {
+  opacity: 0.92;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+.btn-outline:hover {
+  border-color: var(--accent-color);
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .event-toggle-grid {
+    grid-template-columns: 1fr;
+  }
+  .tile-select-grid {
+    grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+  }
+  .notif-save-bar {
+    flex-wrap: wrap;
+    justify-content: stretch;
+  }
+  .notif-save-bar .save-status {
+    order: -1;
+    width: 100%;
+    margin-right: 0;
+  }
+  .notif-save-bar button {
+    flex: 1;
+  }
+  .notif-reset-block {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

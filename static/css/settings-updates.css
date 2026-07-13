@@ -1,0 +1,754 @@
+/* ============================================================
+   Settings — Updates
+   Scoped entirely under #updates-root / .upd-* classes. Reuses the
+   same CSS custom properties as the rest of Settings (--bg, --surface,
+   --border, --text, --muted, --accent-color, --accent-rgb, --radius)
+   so it automatically follows the current theme and accent color.
+   ============================================================ */
+
+.upd-root {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 18px;
+  animation: upd-fade-in 0.35s ease both;
+}
+
+@keyframes upd-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .upd-root {
+    animation: none;
+  }
+}
+
+.upd-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.upd-card:hover {
+  border-color: color-mix(in srgb, var(--accent-color) 30%, var(--border));
+}
+
+.upd-card-title {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.upd-card-title svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  flex-shrink: 0;
+}
+
+/* ── Hero status card ────────────────────────────────────── */
+.upd-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.upd-hero-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.upd-hero-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(var(--accent-rgb), 0.14);
+  color: var(--accent-color);
+}
+
+.upd-hero-icon.status-ok {
+  background: rgba(72, 187, 120, 0.16);
+  color: #48bb78;
+}
+
+.upd-hero-icon.status-warn {
+  background: rgba(237, 137, 54, 0.16);
+  color: #ed8936;
+}
+
+.upd-hero-icon.status-error {
+  background: rgba(229, 62, 62, 0.16);
+  color: #e53e3e;
+}
+
+.upd-hero-icon svg {
+  width: 26px;
+  height: 26px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+}
+
+.upd-hero-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.upd-hero-meta {
+  font-size: 0.78rem;
+  color: var(--muted);
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.upd-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+
+.upd-status-badge .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.upd-status-badge.status-ok {
+  background: rgba(72, 187, 120, 0.16);
+  color: #48bb78;
+}
+
+.upd-status-badge.status-warn {
+  background: rgba(237, 137, 54, 0.16);
+  color: #ed8936;
+}
+
+.upd-status-badge.status-error {
+  background: rgba(229, 62, 62, 0.16);
+  color: #e53e3e;
+}
+
+.upd-status-badge.status-checking {
+  background: rgba(var(--accent-rgb), 0.14);
+  color: var(--accent-color);
+}
+
+/* ── Component grid ──────────────────────────────────────── */
+.upd-component-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.upd-component-card {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: var(--surface2, var(--bg));
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  transition:
+    border-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.upd-component-card:hover {
+  border-color: color-mix(in srgb, var(--accent-color) 40%, var(--border));
+  transform: translateY(-1px);
+}
+
+.upd-component-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: rgba(var(--accent-rgb), 0.14);
+  color: var(--accent-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.upd-component-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.upd-component-name {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.upd-component-versions {
+  font-size: 0.74rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.upd-component-versions b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.upd-mini-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 99px;
+}
+
+.upd-mini-badge.status-ok {
+  background: rgba(72, 187, 120, 0.16);
+  color: #48bb78;
+}
+
+.upd-mini-badge.status-warn {
+  background: rgba(237, 137, 54, 0.16);
+  color: #ed8936;
+}
+
+.upd-mini-badge.status-error {
+  background: rgba(229, 62, 62, 0.16);
+  color: #e53e3e;
+}
+
+.upd-mini-badge.status-unsupported,
+.upd-mini-badge.status-checking {
+  background: var(--border);
+  color: var(--muted);
+}
+
+/* ── Check-for-updates action card ───────────────────────── */
+.upd-action-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.upd-action-text {
+  font-size: 0.82rem;
+  color: var(--muted);
+  max-width: 480px;
+  line-height: 1.5;
+}
+
+.upd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: #fff;
+  background: var(--accent-color);
+  transition:
+    opacity 0.15s ease,
+    transform 0.1s ease;
+  white-space: nowrap;
+}
+
+.upd-btn:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.upd-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.upd-btn.secondary {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.upd-btn.secondary:hover:not(:disabled) {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+
+.upd-spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  animation: upd-spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+.upd-btn.secondary .upd-spinner {
+  border: 2px solid color-mix(in srgb, var(--accent-color) 30%, transparent);
+  border-top-color: var(--accent-color);
+}
+
+@keyframes upd-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .upd-spinner {
+    animation: none;
+  }
+}
+
+/* ── Update-component rows ───────────────────────────────── */
+.upd-update-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.upd-update-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: var(--surface2, var(--bg));
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  flex-wrap: wrap;
+}
+
+.upd-update-row-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.upd-update-row-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.upd-update-row-versions {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+/* ── Release notes ───────────────────────────────────────── */
+.upd-release-scroll {
+  max-height: 320px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-right: 6px;
+}
+
+.upd-release-entry {
+  border-left: 2px solid var(--accent-color);
+  padding-left: 14px;
+}
+
+.upd-release-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.upd-release-version {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.upd-release-date {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.upd-release-summary {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.upd-release-summary li {
+  font-size: 0.8rem;
+  color: var(--text);
+  opacity: 0.88;
+  padding-left: 14px;
+  position: relative;
+  line-height: 1.5;
+}
+
+.upd-release-summary li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-color);
+}
+
+.upd-release-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.upd-release-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.upd-release-scroll::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--accent-color) 35%, var(--border));
+  border-radius: 99px;
+}
+
+/* ── Auto-update toggle settings ─────────────────────────── */
+.upd-toggle-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.upd-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.upd-toggle-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.upd-toggle-row:first-child {
+  padding-top: 0;
+}
+
+.upd-toggle-label {
+  font-size: 0.84rem;
+  color: var(--text);
+}
+
+.upd-toggle-desc {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.upd-toggle {
+  width: 42px;
+  height: 24px;
+  border-radius: 99px;
+  background: var(--border);
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  border: none;
+  padding: 0;
+  transition: background-color 0.15s ease;
+}
+
+.upd-toggle::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  transition: left 0.15s ease;
+}
+
+.upd-toggle.on {
+  background: var(--accent-color);
+}
+
+.upd-toggle.on::after {
+  left: 21px;
+}
+
+/* ── Update history timeline ─────────────────────────────── */
+.upd-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.upd-history-row {
+  display: grid;
+  grid-template-columns: 110px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.8rem;
+}
+
+.upd-history-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.upd-history-date {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.upd-history-detail {
+  color: var(--text);
+  min-width: 0;
+}
+
+.upd-history-detail b {
+  font-weight: 600;
+}
+
+.upd-history-versions {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.upd-history-empty,
+.upd-release-empty {
+  color: var(--muted);
+  font-size: 0.82rem;
+  text-align: center;
+  padding: 20px 0;
+}
+
+/* ── Toast notifications ─────────────────────────────────── */
+.upd-toast-stack {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 9999;
+}
+
+.upd-toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent-color);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 0.82rem;
+  color: var(--text);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+  min-width: 240px;
+  max-width: 340px;
+  animation: upd-toast-in 0.2s ease both;
+}
+
+.upd-toast.status-error {
+  border-left-color: #e53e3e;
+}
+
+.upd-toast.status-ok {
+  border-left-color: #48bb78;
+}
+
+.upd-toast.leaving {
+  animation: upd-toast-out 0.2s ease both;
+}
+
+@keyframes upd-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes upd-toast-out {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .upd-toast {
+    animation: none;
+  }
+}
+
+/* ── Loading skeleton ─────────────────────────────────────── */
+.upd-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.upd-skel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.upd-root .skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--border) 25%,
+    color-mix(in srgb, var(--border) 60%, var(--surface)) 37%,
+    var(--border) 63%
+  );
+  background-size: 400% 100%;
+  animation: upd-skeleton-shine 1.4s ease infinite;
+  border-radius: 6px;
+}
+
+@keyframes upd-skeleton-shine {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .upd-root .skeleton {
+    animation: none;
+  }
+}
+
+/* ── Error card ───────────────────────────────────────────── */
+.upd-error-card {
+  text-align: center;
+  padding: 40px 20px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--muted);
+}
+
+.upd-error-icon {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: rgba(229, 62, 62, 0.14);
+  color: #e53e3e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.upd-error-icon svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+}
+
+.upd-error-text {
+  font-size: 0.86rem;
+  margin-bottom: 16px;
+}
+
+.upd-retry-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 9px 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: #fff;
+  background: var(--accent-color);
+  transition: opacity 0.15s ease;
+}
+
+.upd-retry-btn:hover {
+  opacity: 0.9;
+}
+
+@media (max-width: 640px) {
+  .upd-hero,
+  .upd-action-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .upd-history-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .upd-toast-stack {
+    left: 16px;
+    right: 16px;
+  }
+  .upd-toast {
+    max-width: none;
+  }
+}

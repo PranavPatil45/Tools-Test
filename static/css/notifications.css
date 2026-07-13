@@ -1,0 +1,264 @@
+/* ============================================================
+   Notification System — styles
+   Self-contained. Only relies on the CSS custom properties that
+   already exist globally (--bg, --surface, --surface2, --border,
+   --text, --muted, --accent-color, --accent-rgb, --mono, --sans,
+   --radius, --success, --warn, --red). Falls back sensibly if any
+   of those aren't defined on a page that includes this file.
+   ============================================================ */
+
+:root {
+  --notif-success: var(--success, #3ecf8e);
+  --notif-error: var(--red, #ff2d2d);
+  --notif-warning: var(--warn, #f5a623);
+  --notif-info: #4ea1ff;
+  --notif-system: var(--accent-color, #7c3aed);
+  --notif-width: 360px;
+}
+
+/* ── Container ─────────────────────────────────────────── */
+.notif-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: var(--notif-width);
+  max-width: calc(100vw - 24px);
+  pointer-events: none;
+}
+
+.notif-container[data-position="top-left"] {
+  top: 20px;
+  left: 20px;
+  right: auto;
+}
+.notif-container[data-position="bottom-right"] {
+  top: auto;
+  bottom: 20px;
+  right: 20px;
+}
+.notif-container[data-position="bottom-left"] {
+  top: auto;
+  bottom: 20px;
+  left: 20px;
+  right: auto;
+}
+
+/* ── Toast card ────────────────────────────────────────── */
+.notif-toast {
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: var(--surface, #10131a);
+  border: 1px solid var(--border, #262b36);
+  border-left: 3px solid var(--notif-accent, var(--accent-color, #7c3aed));
+  border-radius: var(--radius, 8px);
+  padding: 12px 14px 14px 14px;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    0 2px 6px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  overflow: hidden;
+  font-family: var(--sans, "Inter", sans-serif);
+
+  opacity: 0;
+  transform: translateX(24px) scale(0.98);
+  max-height: 0;
+  margin-top: -10px; /* collapses gap while entering, corrected via container gap */
+  transition:
+    opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    max-height 0.32s ease,
+    margin-top 0.32s ease;
+}
+
+.notif-toast.notif-enter {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+  max-height: 200px;
+  margin-top: 0;
+}
+
+.notif-toast.notif-exit {
+  opacity: 0;
+  transform: translateX(32px) scale(0.96);
+  max-height: 0;
+  margin-top: -10px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.notif-toast:hover .notif-progress-bar {
+  animation-play-state: paused;
+}
+
+/* type accents */
+.notif-toast[data-type="success"] {
+  --notif-accent: var(--notif-success);
+}
+.notif-toast[data-type="error"] {
+  --notif-accent: var(--notif-error);
+}
+.notif-toast[data-type="warning"] {
+  --notif-accent: var(--notif-warning);
+}
+.notif-toast[data-type="info"] {
+  --notif-accent: var(--notif-info);
+}
+.notif-toast[data-type="system"] {
+  --notif-accent: var(--notif-system);
+}
+.notif-toast[data-type="silent"] {
+  --notif-accent: var(--muted, #7a8291);
+}
+
+/* ── Icon ──────────────────────────────────────────────── */
+.notif-icon {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  color: var(--notif-accent, var(--accent-color, #7c3aed));
+}
+.notif-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── Body ──────────────────────────────────────────────── */
+.notif-body {
+  flex: 1;
+  min-width: 0;
+}
+.notif-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text, #e8e8e8);
+  line-height: 1.35;
+  margin: 0 0 2px 0;
+}
+.notif-message {
+  font-size: 0.78rem;
+  color: var(--muted, #9aa2b1);
+  line-height: 1.45;
+  margin: 0;
+  word-break: break-word;
+}
+.notif-time {
+  font-family: var(--mono, monospace);
+  font-size: 0.64rem;
+  color: var(--muted, #6b7280);
+  margin-top: 6px;
+  opacity: 0.8;
+}
+
+/* ── Close button ──────────────────────────────────────── */
+.notif-close {
+  flex: 0 0 auto;
+  background: none;
+  border: none;
+  color: var(--muted, #7a8291);
+  cursor: pointer;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition:
+    color 0.15s,
+    background-color 0.15s;
+}
+.notif-close:hover {
+  color: var(--text, #e8e8e8);
+  background-color: rgba(255, 255, 255, 0.08);
+}
+.notif-close svg {
+  width: 11px;
+  height: 11px;
+  fill: currentColor;
+}
+
+/* ── Progress bar ──────────────────────────────────────── */
+.notif-progress-track {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.06);
+}
+.notif-progress-bar {
+  height: 100%;
+  width: 100%;
+  background: var(--notif-accent, var(--accent-color, #7c3aed));
+  transform-origin: left;
+  animation: notif-shrink linear forwards;
+}
+@keyframes notif-shrink {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* ── Reduced motion ────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .notif-toast {
+    transition: opacity 0.15s linear;
+    transform: none !important;
+  }
+  .notif-toast.notif-enter,
+  .notif-toast.notif-exit {
+    transform: none !important;
+  }
+  .notif-progress-bar {
+    animation: none;
+  }
+}
+
+/* ── Mobile ────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .notif-container {
+    top: 10px;
+    right: 10px;
+    left: 10px;
+    width: auto;
+    max-width: none;
+  }
+  .notif-container[data-position="bottom-right"],
+  .notif-container[data-position="bottom-left"] {
+    top: auto;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+  }
+}
+
+/* ── Screen-reader only live region ───────────────────────
+   Used purely to announce toasts to assistive tech; visually hidden. */
+.notif-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

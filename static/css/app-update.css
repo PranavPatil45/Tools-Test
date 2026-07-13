@@ -1,0 +1,263 @@
+/* ============================================================
+   app-update.css
+   Styles for app-update.js: modals (What's New / Release Notes),
+   the nav badge dot, and the Application Update card's progress UI.
+   Reuses existing theme variables (--surface, --border, --accent-color,
+   --text, --muted, --mono, --success, --warn, --red, --radius) and the
+   existing .upd-card / .upd-btn / .upd-mini-badge / .status-* classes
+   already defined in settings-updates.css — this file does not redefine
+   those, only adds the aup-* specific pieces.
+   ============================================================ */
+
+/* ── Nav badge dot (Settings sidebar item) ─────────────────── */
+.aup-nav-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--warn);
+  box-shadow: 0 0 6px var(--warn);
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+/* ── Modal shell ────────────────────────────────────────────── */
+.aup-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  padding: 20px;
+}
+.aup-modal-overlay.open {
+  opacity: 1;
+}
+.aup-modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  width: 100%;
+  max-width: 480px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(8px) scale(0.98);
+  transition: transform 0.18s ease;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+.aup-modal-overlay.open .aup-modal {
+  transform: translateY(0) scale(1);
+}
+.aup-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border);
+}
+.aup-modal-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+.aup-modal-close {
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+}
+.aup-modal-close:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+}
+.aup-modal-close svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.aup-modal-body {
+  padding: 18px;
+  overflow-y: auto;
+}
+.aup-modal-foot {
+  padding: 14px 18px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* ── Buttons (local to modal, mirrors .upd-btn look) ─────────── */
+.aup-btn {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.aup-btn.primary {
+  background: var(--accent-color);
+  border-color: transparent;
+}
+.aup-btn:hover {
+  opacity: 0.92;
+}
+
+/* ── Release notes formatting ──────────────────────────────── */
+.aup-whatsnew-version {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.aup-whatsnew-date {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 2px;
+  margin-bottom: 12px;
+}
+.aup-notes-scroll {
+  font-size: 0.85rem;
+  color: var(--text);
+  line-height: 1.6;
+  max-height: 320px;
+  overflow-y: auto;
+}
+.aup-notes-scroll p {
+  margin: 6px 0;
+}
+.aup-notes-scroll li {
+  margin: 4px 0 4px 18px;
+}
+.aup-notes-heading {
+  font-weight: 700;
+  color: var(--text);
+  margin-top: 12px;
+  margin-bottom: 4px;
+}
+.aup-error-text {
+  color: var(--red);
+  font-size: 0.82rem;
+}
+
+/* ── Application Update card ───────────────────────────────── */
+.aup-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.aup-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.aup-row-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.aup-row-sub {
+  font-size: 0.74rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  margin-top: 3px;
+}
+.aup-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.aup-error-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ── Progress bar ───────────────────────────────────────────── */
+.aup-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.aup-progress-track {
+  height: 8px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.aup-progress-fill {
+  height: 100%;
+  background: var(--accent-color);
+  border-radius: 99px;
+  transition: width 0.3s ease;
+}
+.aup-progress-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.aup-cancel-link {
+  background: none;
+  border: none;
+  color: var(--red);
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  padding: 0;
+  margin-left: auto;
+}
+.aup-cancel-link:hover {
+  text-decoration: underline;
+}
+
+/* ── Installing state ───────────────────────────────────────── */
+.aup-installing {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.aup-spinner {
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent-color);
+  border-radius: 50%;
+  animation: aup-spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes aup-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 480px) {
+  .aup-modal {
+    max-width: 100%;
+  }
+}
