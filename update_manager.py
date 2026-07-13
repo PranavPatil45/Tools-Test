@@ -40,7 +40,7 @@ UPDATES_DIR = os.path.join(BASE_DIR, "updates")
 
 # TODO: point this at your real GitHub repo, e.g. "yourname/media-tools"
 GITHUB_REPO = "yourusername/media-tools"
-GITHUB_RELEASES_LATEST_URL = f"https://api.github.com/repos/{GITHUB_REPO}/releases/latest"
+GITHUB_RELEASES_LIST_URL = f"https://api.github.com/repos/{GITHUB_REPO}/releases"
 
 # Paths that are NEVER overwritten/removed during an install, no matter what
 # is (or isn't) in the update package. Add anything else user-specific here.
@@ -131,7 +131,7 @@ class UpdateCheckError(Exception):
     """Raised for any GitHub/network failure during an update check."""
 
 
-def _github_get(url: str, timeout: int = 8) -> dict:
+def _github_get(url: str, timeout: int = 8):
     req = urllib.request.Request(
         url,
         headers={
@@ -154,22 +154,56 @@ def _github_get(url: str, timeout: int = 8) -> dict:
         raise UpdateCheckError("Received an invalid response from GitHub.")
 
 
-def get_latest_release() -> dict:
-    """Fetch and normalize the latest GitHub release. Raises UpdateCheckError
+def get_latest_release(include_prerelease: bool = False) -> dict:
+    """Fetch and normalize the newest GitHub release. Raises UpdateCheckError
     on any failure — callers should catch this and show a friendly message.
 
-    Asset resolution order:
+    Deliberately uses GET /releases (the full list) instead of the
+    /releases/latest shortcut. The shortcut only returns whichever release
+    GitHub has internally flagged as "latest" — which silently stays
+    pointed at an old release if you either (a) marked your new release as
+    a Pre-release, or (b) left GitHub's "Set as the latest release" toggle
+    unchecked when publishing. Both are easy to do by accident, and both
+    make /releases/latest return stale data with no error at all. Pulling
+    the list and picking the actual highest version ourselves sidesteps
+    that flag entirely — a new release is detected the moment it's
+    published, regardless of how those checkboxes were left.
+
+    Asset resolution order (for whichever release wins):
       1. A manually-attached .zip asset (if you upload one when publishing).
       2. Any other manually-attached asset.
       3. GitHub's auto-generated source-code zip for the tag (zipball_url) —
          this always exists for every tagged release, so with no assets
          attached at all, updates still work with zero manual zipping.
     """
-    data = _github_get(GITHUB_RELEASES_LATEST_URL)
+    releases = _github_get(GITHUB_RELEASES_LIST_URL)
+    if not isinstance(releases, list) or not releases:
+        raise UpdateCheckError("No releases found for this repository.")
 
-    version = (data.get("tag_name") or "").lstrip("vV").strip()
-    if not version:
-        raise UpdateCheckError("The latest release has no valid version tag.")
+    candidates = []
+    for r in releases:
+        if r.get("draft"):
+            continue  # never install drafts
+        if r.get("prerelease") and not include_prerelease:
+            continue
+        tag = (r.get("tag_name") or "").lstrip("vV").strip()
+        if not tag:
+            continue
+        candidates.append((tag, r))
+
+    if not candidates:
+        raise UpdateCheckError(
+            "No published releases found "
+            + ("" if include_prerelease else "(pre-releases are excluded — ")
+            + "check your GitHub Releases page."
+        )
+
+    # Pick the highest version by actual value, not by list order or
+    # whatever GitHub happened to flag as "latest".
+    version, data = candidates[0]
+    for tag, r in candidates[1:]:
+        if compare_versions(version, tag):
+            version, data = tag, r
 
     assets = data.get("assets") or []
     asset = next((a for a in assets if a.get("name", "").endswith(".zip")), None)
