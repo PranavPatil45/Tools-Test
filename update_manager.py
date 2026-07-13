@@ -39,7 +39,7 @@ VERSION_FILE = os.path.join(BASE_DIR, "version.json")
 UPDATES_DIR = os.path.join(BASE_DIR, "updates")
 
 # TODO: point this at your real GitHub repo, e.g. "yourname/media-tools"
-GITHUB_REPO = "PranavPatil45/Tools-Test"
+GITHUB_REPO = "yourusername/media-tools"
 GITHUB_RELEASES_LATEST_URL = f"https://api.github.com/repos/{GITHUB_REPO}/releases/latest"
 
 # Paths that are NEVER overwritten/removed during an install, no matter what
@@ -155,7 +155,15 @@ def _github_get(url: str, timeout: int = 8) -> dict:
 
 def get_latest_release() -> dict:
     """Fetch and normalize the latest GitHub release. Raises UpdateCheckError
-    on any failure — callers should catch this and show a friendly message."""
+    on any failure — callers should catch this and show a friendly message.
+
+    Asset resolution order:
+      1. A manually-attached .zip asset (if you upload one when publishing).
+      2. Any other manually-attached asset.
+      3. GitHub's auto-generated source-code zip for the tag (zipball_url) —
+         this always exists for every tagged release, so with no assets
+         attached at all, updates still work with zero manual zipping.
+    """
     data = _github_get(GITHUB_RELEASES_LATEST_URL)
 
     version = (data.get("tag_name") or "").lstrip("vV").strip()
@@ -167,13 +175,26 @@ def get_latest_release() -> dict:
     if not asset and assets:
         asset = assets[0]
 
+    if asset:
+        download_url = asset.get("browser_download_url")
+        asset_name = asset.get("name")
+        size = asset.get("size")
+    else:
+        # No manual asset — fall back to GitHub's auto-generated source zip.
+        # Always present for a tagged release; contains the full repo as of
+        # that tag, wrapped in one top-level folder (install_update() already
+        # unwraps that automatically).
+        download_url = data.get("zipball_url")
+        asset_name = f"{version}-source.zip" if download_url else None
+        size = None  # GitHub doesn't report a size for zipball_url upfront
+
     return {
         "version": version,
         "release_notes": data.get("body") or "",
         "published_at": data.get("published_at") or "",
-        "download_url": asset.get("browser_download_url") if asset else None,
-        "asset_name": asset.get("name") if asset else None,
-        "size": asset.get("size") if asset else None,
+        "download_url": download_url,
+        "asset_name": asset_name,
+        "size": size,
         "html_url": data.get("html_url") or "",
     }
 
